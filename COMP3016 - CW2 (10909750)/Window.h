@@ -1,7 +1,8 @@
 #pragma once
 
+#define GLEW_STATIC
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
-# include <GL/glew.h>
 #include <iostream>
 
 class Window {
@@ -10,7 +11,7 @@ public:
 		glfwInit();
 		// this initializes GLFW
 
-		std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
+		// std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
 		// this prints the OpenGL version to the console
 
 		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
@@ -35,6 +36,18 @@ public:
 
 	GLFWwindow* GetWindow() {
 		return window;
+	}
+
+	bool ShouldClose() {
+		return glfwWindowShouldClose(window);
+	}
+
+	void PollEvents() {
+		glfwPollEvents();
+	}
+
+	void SwapBuffers() {
+		glfwSwapBuffers(window);
 	}
 
 private:

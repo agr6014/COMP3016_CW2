@@ -130,6 +130,11 @@
   <ItemGroup>
     <ClCompile Include="COMP3016 - CW2 (10909750).cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Planet.h" />
+    <ClInclude Include="Solar_system.h" />
+    <ClInclude Include="Window.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

@@ -34,19 +34,19 @@ public:
 		glfwTerminate();
 	}
 
-	GLFWwindow* GetWindow() {
+	GLFWwindow* get_window() {
 		return window;
 	}
 
-	bool ShouldClose() {
+	bool should_close() {
 		return glfwWindowShouldClose(window);
 	}
 
-	void PollEvents() {
+	void poll_events() {
 		glfwPollEvents();
 	}
 
-	void SwapBuffers() {
+	void swap_buffers() {
 		glfwSwapBuffers(window);
 	}
 

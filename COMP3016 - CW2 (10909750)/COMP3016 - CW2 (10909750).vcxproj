@@ -132,8 +132,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Planet.h" />
+    <ClInclude Include="Render.h" />
+    <ClInclude Include="Shader.h" />
     <ClInclude Include="Solar_system.h" />
     <ClInclude Include="Window.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Planet_colour.txt" />
+    <Text Include="Planet_pos.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

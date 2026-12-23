@@ -2,6 +2,7 @@
 
 #include <GL/glew.h>
 #include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -31,16 +32,33 @@ public:
 		glDeleteShader(fragment_shader);
 	};
 
-	~Shader();
+	~Shader() {
+		glDeleteProgram(shader_program);
+	
+	};
+	// this is the destructor
 
-	void use();
+	void use() {
+		glUseProgram(shader_program);
+	};
 	// this will be used to activate the shader program
 
-	void set_vertex(const std::string& name, const glm::mat4& mat);
-	// this should send the transformations to the vertex shader
+	void set_vertex(const std::string& name, const glm::mat4& mat) {
+		GLint location = glGetUniformLocation(shader_program, name.c_str());
+		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(mat));
 
-	void set_colour(const std::string& name, const glm::vec3& colour);
+
+	};
+	// this should send the transformations to the vertex shader
+	// it works by finding the location of a variable in the dhader
+	// then it will send the matrix to that location
+
+	void set_colour(const std::string& name, const glm::vec3& colour) {
+		GLint location = glGetUniformLocation(shader_program, name.c_str());
+		glUniform3fv(location, 1, glm::value_ptr(colour));
+	};
 	// this should send the colour to the fragment shader
+	// it basicaly does the same as the one above but for the colour
 
 private:
 	GLuint shader_program = 0;

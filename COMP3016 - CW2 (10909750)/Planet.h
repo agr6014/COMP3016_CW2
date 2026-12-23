@@ -2,7 +2,7 @@
 
 class Planet {
 public:
-	Planet(float radius, float radius_of_orbit, float speed, float angle) : radius(radius), radius_of_orbit(radius_of_orbit), speed(speed), angle(angle) {
+	Planet(float radius, float radius_of_orbit, float speed, float angle) : radius(radius), radius_of_orbit(radius_of_orbit), speed(speed), angle(angle), x(0.0f), y(0.0f), z(0.0f) {
 	
 	}
 

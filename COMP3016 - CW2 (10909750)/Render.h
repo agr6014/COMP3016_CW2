@@ -56,8 +56,53 @@ public:
 		}
 		// npw onto the next step
 
+		for (unsigned int i = 0; i < stack_count; ++i) {
+			// looping time (this is for the indicies)
+			unsigned int k1 = i * (sector_count + 1);
+			unsigned int k2 = k1 + sector_count + 1;
+			// current and next loop
 
+			for (unsigned int j = 0; j < sector_count; ++j, ++k1, ++k2) {
+				// this will loop between each loop
 
+				if (i != 0) {
+					indices.push_back(k1);
+					indices.push_back(k2);
+					indices.push_back(k1 + 1);
+
+				}
+
+				if (i != (stack_count - 1)) {
+					indices.push_back(k1 + 1);
+					indices.push_back(k2);
+					indices.push_back(k2 + 1);
+				}
+				// these 2 if statements will both create triangles, the second is the space between
+			}
+		}
+		index_count = indices.size();
+
+		glGenVertexArrays(1, &vao);
+		glGenBuffers(1, &vbo);
+		glGenBuffers(1, &ebo);
+
+		glBindVertexArray(vao);
+
+		glBindBuffer(GL_ARRAY_BUFFER, vbo);
+		glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
+
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
+		// these sections cover vao, vbo, ebo generation and binding
+		// vbo covers the vertex stuff and ebo does the index stuff
+		// binding works like selecting a file in a folder, just tells it what to use/store
+		// https://dev.to/deyan2306/the-definitive-guide-to-opengl-vbos-vaos-and-ebos-1j0
+		
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+		glEnableVertexAttribArray(0);
+		// first is vertex attribute location, 3 calues per vertex (x, y, z), all floats, not normalised, distance between vertices
+		// this makes the location 0
+		// OPENGL IS QUITE ANNOYING
 	};
 	// this function will create the planet
 

@@ -100,13 +100,39 @@ public:
 		
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
 		glEnableVertexAttribArray(0);
+		glBindVertexArray(0);
 		// first is vertex attribute location, 3 calues per vertex (x, y, z), all floats, not normalised, distance between vertices
 		// this makes the location 0
 		// OPENGL IS QUITE ANNOYING
 	};
 	// this function will create the planet
 
-	void draw_planet(Planet& planet,const glm::vec3& colour, Shader& shader, const glm::mat4& camera_view, const glm::mat4& projection);
+	void draw_planet(Planet& planet, const glm::vec3& colour, Shader& shader, const glm::mat4& camera_view, const glm::mat4& projection) {
+		shader.use();
+
+		glm::mat4 model = glm::mat4(1.0f);
+		// this will create the matrix for the model
+
+		model = glm::translate(model, glm::vec3(planet.get_x(), planet.get_y(), planet.get_z()));
+		// this will get the planet to the correct place
+
+		model = glm::scale(model, glm::vec3(planet.get_radius()));
+		// this will use the getter to get the radius of the planet and help get its size
+
+		shader.set_vertex("model", model);
+		shader.set_vertex("camera_view", camera_view);
+		shader.set_vertex("projection", projection);
+		shader.set_colour("planet_colour", colour);
+		// this will send all of the data to the shader
+
+		glBindVertexArray(vao);
+		// binding time :(
+
+		glDrawElements(GL_TRIANGLES, index_count, GL_UNSIGNED_INT, nullptr);
+		// this part tells the program to uses triamgles, using the number of the index_count to draw the spheres
+
+		glBindVertexArray(0);
+	};
 	// this will draw the planet
 
 private:

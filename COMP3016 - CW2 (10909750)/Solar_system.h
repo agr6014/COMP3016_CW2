@@ -6,7 +6,7 @@
 
 class Solar_system {
 public:
-	Solar_system() : sun(1.0f, 0.0f, 0.0f, 0.0f), earth(0.5f, 2.0f, 1.0f, 0.0f), moon(0.1f, 0.5f, 2.0f, 0.0f) {
+	Solar_system() : sun(0.5f, 0.0f, 0.0f, 0.0f), earth(0.2f, 2.0f, 1.0f, 0.0f), moon(0.09f, 0.5f, 2.0f, 0.0f) {
 		// this should initialize the planets (fingers crossed)
 	}
 

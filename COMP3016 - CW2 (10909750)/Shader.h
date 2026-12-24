@@ -104,7 +104,19 @@ private:
 
 			glDeleteShader(shader);
 
-			throw std::runtime_error("Failed to compile shader: " + std::string(info_log));
+
+			std::string shader_type;
+			if (type == GL_VERTEX_SHADER) {
+				shader_type = "Vertex";
+			}
+			else {
+				shader_type = "Fragment";
+			}
+
+			throw std::runtime_error("Failed to compile shader: " + shader_type + std::string(info_log));
+
+			
+
 		}
 		// error time 
 

@@ -6,13 +6,31 @@
 
 class Solar_system {
 public:
-	Solar_system() : sun(0.5f, 0.0f, 0.0f, 0.0f), earth(0.2f, 2.0f, 1.0f, 0.0f), moon(0.09f, 0.5f, 2.0f, 0.0f) {
+	Solar_system() : sun(0.5f, 0.0f, 0.0f, 0.0f), mercury(0.2f, 1.0f, 2.5f, 0.0f), venus(0.2f, 2.0f, 2.0f, 0.0f), earth(0.2f, 3.0f, 1.0f, 0.0f), moon(0.09f, 0.5f, 2.0f, 0.0f) {
 		// this should initialize the planets (fingers crossed)
 	}
 
 	void update(float deltaTime) {
+		mercury.update(deltaTime);
+		// time for more planets
+
+		float x_for_mercury = mercury.get_radius_of_orbit() * cos(mercury.get_angle());
+		float z_for_mercury = mercury.get_radius_of_orbit() * sin(mercury.get_angle());
+
+		mercury.set_position(x_for_mercury, 0.0f, z_for_mercury);
+
+		venus.update(deltaTime);
+
+		float x_for_venus = venus.get_radius_of_orbit() * cos(venus.get_angle());
+		float z_for_venus = venus.get_radius_of_orbit() * sin(venus.get_angle());
+
+		venus.set_position(x_for_venus, 0.0f, z_for_venus);
+		// that should do the extra planets
+
+
 		earth.update(deltaTime);
 		// lets start with doing earth, since the sun wont orbit
+		// now im adding more planets so this is the third that is done
 
 		float x_for_earth = earth.get_radius_of_orbit() * cos(earth.get_angle());
 		float z_for_earth = earth.get_radius_of_orbit() * sin(earth.get_angle());
@@ -45,11 +63,23 @@ public:
 	Planet& get_moon() {
 		return moon;
 	}
+
+	Planet& get_mercury() {
+		return mercury;
+	}
+
+	Planet& get_venus() {
+		return venus;
+	}
+
+
 	// this should conclude the getters for each planet
 
 private:
 	Planet sun;
 	Planet earth;
 	Planet moon;
+	Planet mercury;
+	Planet venus;
 
 };

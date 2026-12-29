@@ -41,13 +41,13 @@ public:
 			float stack_angle = pi / 2 - i * (pi / stack_count);
 			
 			float xy = cos(stack_angle);
-			float z = sin(stack_angle);
+			float y = sin(stack_angle);
 		// start with the horizontal loops
 			
 			for (unsigned int j = 0; j <= sector_count; ++j) {
 				float sector_angle = j * (2 * pi / sector_count);
 				float x = xy * cos(sector_angle);
-				float y = xy * sin(sector_angle);
+				float z = xy * sin(sector_angle);
 				float x_for_texture = static_cast<float>(j) / sector_count;
 				float y_for_texture = static_cast<float>(i) / stack_count;
 				// now i have added the x and y for the texture

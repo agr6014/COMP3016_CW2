@@ -45,7 +45,7 @@ int main()
 
         glm::mat4 camera_view = camera.get_camera_matrix();
 
-        render.draw_planet(solar_system.get_sun(), glm::vec3(1.0f, 1.0f, 0.0f), shader, camera_view, projection);
+        render.draw_planet(solar_system.get_sun(), glm::vec3(1.0f, 1.0f, 0.0f), shader, camera_view, projection, &texture);
         render.draw_planet(solar_system.get_earth(), glm::vec3(0.0f, 0.0f, 1.0f), shader, camera_view, projection);
         render.draw_planet(solar_system.get_moon(), glm::vec3(0.4f, 0.4f, 0.4f), shader, camera_view, projection);
 

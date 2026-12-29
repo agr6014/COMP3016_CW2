@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\COMP3016 - CW2 (10909750).cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|solutionrelative:COMP3016 - CW2 (10909750).cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\Texture.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|solutionrelative:Texture.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\COMP3016 - CW2 (10909750).cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|solutionrelative:COMP3016 - CW2 (10909750).cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{679DBEE1-FD4C-43DF-8D8C-C90684FFCE89}|COMP3016 - CW2 (10909750).vcxproj|C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\Render.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -50,7 +50,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
@@ -93,26 +93,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "COMP3016 - CW2 (10909750).cpp",
               "DocumentMoniker": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\COMP3016 - CW2 (10909750).cpp",
               "RelativeDocumentMoniker": "COMP3016 - CW2 (10909750).cpp",
-              "ToolTip": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\COMP3016 - CW2 (10909750).cpp*",
-              "RelativeToolTip": "COMP3016 - CW2 (10909750).cpp*",
-              "ViewState": "AgIAABoAAAAAAAAAAAAAAC8AAABvAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\COMP3016 - CW2 (10909750).cpp",
+              "RelativeToolTip": "COMP3016 - CW2 (10909750).cpp",
+              "ViewState": "AgIAACsAAAAAAAAAAAAAADkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-12T12:29:46.138Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Texture.h",
               "DocumentMoniker": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\Texture.h",
               "RelativeDocumentMoniker": "Texture.h",
               "ToolTip": "C:\\Users\\agr60\\Documents\\Github\\COMP3016_CW2\\COMP3016 - CW2 (10909750)\\Texture.h",
               "RelativeToolTip": "Texture.h",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAAAC4AAAAxAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAAB4AAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-29T11:30:37.978Z",
               "EditorCaption": ""

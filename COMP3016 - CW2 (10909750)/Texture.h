@@ -6,6 +6,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <iostream>
 
 class Texture {
 public:
@@ -20,10 +21,25 @@ public:
 
 		int width, height, value_max = 0;
 
-		texture_file >> image_format >> width >> height >> value_max;
+		// texture_file >> image_format >> width >> height >> value_max;
+
+		texture_file >> image_format;
+		std::string comment;
+		std::getline(texture_file, comment);
+		std::getline(texture_file, comment);
+		texture_file >> width >> height >> value_max;
+		// lets see if this fixes the issue
+
 		texture_file.get();
 		// this should read the info of the ppm file
 		// god i hope this works  :(
+
+		std::cout << "format: " << image_format << std::endl;
+		std::cout << "width: " << width << std::endl;
+		std::cout << "height: " << height << std::endl;
+		std::cout << "value max: " << value_max << std::endl;
+		// this is so i can test why it isn't working
+		// turns out im getting a negative height
 
 		std::vector<unsigned char> pixels(width * height * 3);
 		// originally i didn't have the *3, but then i realised tht it is needed due to RGB involving 3 colours

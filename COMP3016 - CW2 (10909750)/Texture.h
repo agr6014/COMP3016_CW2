@@ -10,8 +10,11 @@
 class Texture {
 public:
 	Texture(const char* texture_path) {
-		std::ifstream texture_file(texture_path);
+		// std::ifstream texture_file(texture_path);
 		// this should open the texture
+
+		std::ifstream texture_file(texture_path, std::ios::binary);
+		// apparently i need to add this onto the end to avoid corruption
 
 		std::string image_format;
 
@@ -22,7 +25,8 @@ public:
 		// this should read the info of the ppm file
 		// god i hope this works  :(
 
-		std::vector<unsigned char> pixels(width * height);
+		std::vector<unsigned char> pixels(width * height * 3);
+		// originally i didn't have the *3, but then i realised tht it is needed due to RGB involving 3 colours
 
 		// texture_file.read(pixels.data(), pixels.size());
 		// now i need to see how i change the type :(
@@ -44,10 +48,20 @@ public:
 
 		glGenerateMipmap(GL_TEXTURE_2D);
 
-		
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+		// the first will focus on the horizontal wrapping, and the second will focus on the vertical wrapping
 
 	}
 
+	~Texture() {
+		glDeleteTextures(1, &texture);
+	}
+
+	void bind_texture() {
+		glActiveTexture(GL_TEXTURE0);
+		glBindTexture(GL_TEXTURE_2D, texture);
+	}
 
 private:
 	GLuint texture = 0;

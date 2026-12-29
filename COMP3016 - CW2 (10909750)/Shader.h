@@ -60,6 +60,22 @@ public:
 	// this should send the colour to the fragment shader
 	// it basicaly does the same as the one above but for the colour
 
+
+	// next i am going to create functions that will help apply the texture to the sun
+
+	void set_bool(const std::string& name, bool value) {
+		GLint location = glGetUniformLocation(shader_program, name.c_str());
+		glUniform1i(location, value ? 1 : 0);
+	}
+	// this will basically say if a texture is being used or solid colour
+
+	void set_int(const std::string& name, int value) {
+		GLint location = glGetUniformLocation(shader_program, name.c_str());
+		glUniform1i(location, value);
+	}
+	// this will tell the shader what to use
+
+
 private:
 	GLuint shader_program = 0;
 

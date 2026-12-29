@@ -7,6 +7,7 @@
 #include <cmath>
 #include "Planet.h"
 #include "Shader.h"
+#include "Texture.h"
 
 class Render {
 public:
@@ -47,10 +48,16 @@ public:
 				float sector_angle = j * (2 * pi / sector_count);
 				float x = xy * cos(sector_angle);
 				float y = xy * sin(sector_angle);
-				
+				float x_for_texture = static_cast<float>(j) / sector_count;
+				float y_for_texture = static_cast<float>(i) / stack_count;
+				// now i have added the x and y for the texture
+
 				vertices.push_back(x);
 				vertices.push_back(y);
 				vertices.push_back(z);
+				vertices.push_back(x_for_texture);
+				vertices.push_back(y_for_texture);
+
 			}
 			// follow up with how many points there are on each loop
 		}
@@ -98,8 +105,12 @@ public:
 		// binding works like selecting a file in a folder, just tells it what to use/store
 		// https://dev.to/deyan2306/the-definitive-guide-to-opengl-vbos-vaos-and-ebos-1j0
 		
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), nullptr);
 		glEnableVertexAttribArray(0);
+
+		glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5* sizeof(float), reinterpret_cast<void*>(sizeof(float)));
+		glEnableVertexAttribArray(1);
+
 		glBindVertexArray(0);
 		// first is vertex attribute location, 3 calues per vertex (x, y, z), all floats, not normalised, distance between vertices
 		// this makes the location 0
@@ -107,7 +118,7 @@ public:
 	};
 	// this function will create the planet
 
-	void draw_planet(Planet& planet, const glm::vec3& colour, Shader& shader, const glm::mat4& camera_view, const glm::mat4& projection) {
+	void draw_planet(Planet& planet, const glm::vec3& colour, Shader& shader, const glm::mat4& camera_view, const glm::mat4& projection, Texture* texture = nullptr) {
 		shader.use();
 
 		glm::mat4 model = glm::mat4(1.0f);
@@ -124,6 +135,20 @@ public:
 		shader.set_vertex("projection", projection);
 		shader.set_colour("planet_colour", colour);
 		// this will send all of the data to the shader
+
+		// texture time
+
+		if (texture != nullptr) {
+			texture->bind_texture();
+
+			shader.set_bool("texture_use", true);
+			shader.set_int("texture_planet", 0);
+
+		}
+		else {
+			shader.set_bool("texture_use", false);
+		}
+
 
 		glBindVertexArray(vao);
 		// binding time :(

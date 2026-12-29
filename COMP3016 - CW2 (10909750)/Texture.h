@@ -18,7 +18,7 @@ public:
 
 		std::string image_format;
 
-		int width, height, value_max;
+		int width, height, value_max = 0;
 
 		texture_file >> image_format >> width >> height >> value_max;
 		texture_file.get();
@@ -41,7 +41,7 @@ public:
 		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 		// this will tell OpenGL how to align the pixels
 
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB10, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
 		// god this requires a lot to make it work
 		// i beg this works
 		// hopefully it will beable to send the data to OpenGL and work

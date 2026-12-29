@@ -5,6 +5,7 @@
 #include "Render.h"
 #include "Shader.h"
 #include "Camera.h"
+#include "Texture.h"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -15,6 +16,7 @@ int main()
 	Render render;
 	Shader shader("Planet_pos.txt", "Planet_colour.txt");
     Camera camera;
+    Texture texture("cool_sun.ppm");
 
     render.create_sphere();
 

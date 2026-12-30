@@ -1,7 +1,7 @@
 # COMP3016 Report (10909750)
 
 ## Introduction
-For this part of the coursework, I made a Solar System simulation in C++ using OpenGL. My project renders and the Sun, Mercury, Venus, Earth and the moon, and textures both the Sun and moon. While the simulation is running, You are able to see the planets orbiting around the Sun, the moon orbiting around Earth, and move around in the OpenGL environment. The purpose of this simulation is to show how planets orbit the Sun in the Solar system. 
+For this part of the coursework, I made a Solar System simulation in C++ using OpenGL. My project renders the Sun, Mercury, Venus, Earth and the moon, and textures both the Sun and moon. While the simulation is running, You are able to see the planets orbiting around the Sun, the moon orbiting around Earth, and move around in the OpenGL environment. The purpose of this simulation is to show how planets orbit the Sun in the Solar system. 
 
 ## Aims and objectives
 To achieve this, I started out with a list of aims and objectives to help me structure and plan what I need to implement. Starting off my list, one of my objectives was to create and tell OpenGL how to render the planets, which was mentioned in my original MVP and was completed (this can be seen by how the planets appear on the screen). Following from this, another objective was to create and implement the physics that allow for the planets to orbit the Sun and for the moon to orbit Earth. 
@@ -15,7 +15,9 @@ First, I decided to start work on the physics and logic of the simulation, allow
 
 Using the lab materials and research, I was able to create 3D spheres to represent each of the planets. In order to create the spheres, I looked over the labs involving the drawing onto the environment and researched into VAOs, VBOs and EBOs work in OpenGL. Through this I was able to discover how spheres can be drawn using stacks and sectors, allowing me to use the created triangles to create the geometry of the planets.
 
+After this, I focused on the implementation of shaders and rendering within the program. To make sure that the generated spheres could be properly rendered and appear on the screen, I had to create the vertex and fragment shader files that handle the positions of each vertex and the colour and textures of each planet respectively, a header file that handles the reading of the shader files, and a header file that draws and renders each planet. By separating each of the responsibilities, it made debugging much easier because I knew where to look if an error occurred. 
 
+Concluding this section, are the files that allowed me to create a moveable camera and implement the header files into the main.cpp file. The camera was implemented to allow for the program to be interactive and uses a matrix to allow for the user to move throughout the solar system by using the "WASD" keys to travel the x-axis and z-axis, and the "Up" and "Down" arrow keys to travel the y-axis. Within the main.cpp file, the header files have been imported so that it can access the functions created within each and use them when the program is being run.
 
 ## AI usage
 
@@ -23,10 +25,7 @@ Using the lab materials and research, I was able to create 3D spheres to represe
 ## Testing
 
 
-## Evaluation
-
-
-## Conclusion
+## Conclusion and evaluation
 
 
 ## References

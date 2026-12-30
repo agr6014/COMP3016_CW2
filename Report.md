@@ -1,12 +1,20 @@
 # COMP3016 Report (10909750)
 
 ## Introduction
-
+For this part of the coursework, I made a Solar System simulation in C++ using OpenGL. My project renders and the Sun, Mercury, Venus, Earth and the moon, and textures both the Sun and moon. While the simulation is running, You are able to see the planets orbiting around the Sun, the moon orbiting around Earth, and move around in the OpenGL environment. The purpose of this simulation is to show how planets orbit the Sun in the Solar system. 
 
 ## Aims and objectives
+To achieve this, I started out with a list of aims and objectives to help me structure and plan what I need to implement. Starting off my list, one of my objectives was to create and tell OpenGL how to render the planets, which was mentioned in my original MVP and was completed (this can be seen by how the planets appear on the screen). Following from this, another objective was to create and implement the physics that allow for the planets to orbit the Sun and for the moon to orbit Earth. 
 
+Another objective was to apply textures to the planets, however I only applied and made the textures for the Sun and the Earth, in order to show that the project is able to render and display a texture onto an image using OpenGL. To make the project interactive, I created a camera that allows you to move around the environment using the "WASD" keys and the "Up" and "Down" keys.
 
 ## Technical design and implementation
+In order to complete this project, I decided to separate the responsibilities of each feature into different header files; by doing this, I thought it would make it easier to debug due to how I then am able to recognize what issue I am facing and what file might need fixing. My project consists of a main.cpp file, 2 text files that act as the vertex and fragment shaders, and a list of different header files that focus on different parts of the program. The main.cpp file imports the header files in order to run the different required functions and ensure that they are accessible and able to be run.
+
+First, I decided to start work on the physics and logic of the simulation, allowing the planets to orbit the Sun. This is due to how I felt more confident in working out the physics, because of my experience and knowledge of physics and maths. To make the planets move in a circular motion, I used the equations  x = rcos(theta) and z = rsin(theta) due to how they allow for the a complete circle; if they both used the same trigonometric function, they would have traveled in a straight line. These equations use the radius of its planet, and the angle in order to model its rotation around the Sun.
+
+Using the lab materials and research, I was able to create 3D spheres to represent each of the planets. In order to create the spheres, I looked over the labs involving the drawing onto the environment and researched into VAOs, VBOs and EBOs work in OpenGL. Through this I was able to discover how spheres can be drawn using stacks and sectors, allowing me to use the created triangles to create the geometry of the planets.
+
 
 
 ## AI usage

@@ -1,7 +1,7 @@
 # COMP3016 Report (10909750)
 
 ## Introduction
-For this part of the coursework, I made a Solar System simulation in C++ using OpenGL. My project renders the Sun, Mercury, Venus, Earth and the moon, and textures both the Sun and moon. While the simulation is running, You are able to see the planets orbiting around the Sun, the moon orbiting around Earth, and move around in the OpenGL environment. The purpose of this simulation is to show how planets orbit the Sun in the Solar system. 
+For this part of the coursework, I made a Solar System simulation in C++ using OpenGL. My project renders the Sun, Mercury, Venus, Earth and the moon, and textures both the Sun and Earth. While the simulation is running, You are able to see the planets orbiting around the Sun, the moon orbiting around Earth, and move around in the OpenGL environment. The purpose of this simulation is to show how planets orbit the Sun in the Solar system. 
 
 ## Aims and objectives
 To achieve this, I started out with a list of aims and objectives to help me structure and plan what I need to implement. Starting off my list, one of my objectives was to create and tell OpenGL how to render the planets, which was mentioned in my original MVP and was completed (this can be seen by how the planets appear on the screen). Following from this, another objective was to create and implement the physics that allow for the planets to orbit the Sun and for the moon to orbit Earth. 
@@ -20,13 +20,29 @@ After this, I focused on the implementation of shaders and rendering within the 
 Concluding this section, are the files that allowed me to create a moveable camera and implement the header files into the main.cpp file. The camera was implemented to allow for the program to be interactive and uses a matrix to allow for the user to move throughout the solar system by using the "WASD" keys to travel the x-axis and z-axis, and the "Up" and "Down" arrow keys to travel the y-axis. Within the main.cpp file, the header files have been imported so that it can access the functions created within each and use them when the program is being run.
 
 ## AI usage
+Throughout the course of this project, I have used AI to help me debug my code and organise my thoughts. I have used Microsoft Copilot to help me break down the tasks I have needed to do and set up plans for me to achieve in order to be successful in this coursework. This included help with deciding where to start with the project and debugging support to find any issues and their causes.
 
+Examples of my usage have been stated in my AI Log and show how I have used AI to help support me with issues such as linker issues that stopped me from being able to create my window, and to stop my Sun from disappearing after the texture has been applied. I have used AI during this coursework to help me and assist in the debugging process, using it as an assistant to make sure that I am able to break down tasks into smaller sections. This has made my workflow more efficient and allowed me to perform higher quality research into the aspects of this project and delve deeper into the documentation of each of the used libraries.  
 
 ## Testing
+To test the progress of the project, I would incrementally run the program to make sure that the features work as intended and as expected. The first and main thing to test was the rendering, due to me working on the logic first, I tested the rendering and logic behind the physics simultaneously. This test was successful and let me know that i wanted to modify the speeds of the planets so that they would complete a full rotation at different times. Alongside this due to completing the logic first, I was able to see if the moon's physics worked as intended and orbited around the Earth.
 
+Another test I performed, was to see if the textures would work and be applied to the specific planets. To test this, I ran the program again and discovered that the Sun wouldn't appear once the texture was added. After debugging and discovering the issue, I found out that the file holding the texture ("cool_sun.ppm") had a line within the file that couldn't be read by the program and caused the dimensions to mess up. However, this was resolved by ignoring the line that said that it was made in GIMP, meaning that the texture could be properly placed onto the correct planet.
+
+Finally to test the programs intractability, I performed a test to check if the camera moved as intended using the correct inputs. This test involved seeing if the camera would move in accordance to the inputs used, and after trying all of the applicable keys, it worked as planned. 
 
 ## Conclusion and evaluation
-
+In conclusion, I have managed to develop a working Solar System simulation that meets the intended targets of the MVP, met one of my stretch goals (additional planets rendered), and is interactive through the use of a moveable camera. Starting with what went well in this project, I had no issues with the physics and calculations for the planets, and this was due to my background and prior knowledge of physics and how planets orbit the Sun within the Solar System. However, one area that I had many issues with, was the rendering and texturing of planets within the environment. To improve and avoid this in the future, I would do more research into how VAOs, VBOs and EBOs work. Finally, this project has taught me how 3D objects in OpenGL are formed and rendered, but also how vertex and fragment shaders function allow for object creation within an OpenGL environment. 
 
 ## References
+D3Y4N (2025). The definitive guide to OpenGL VBOs, VAOs, and EBOs. [online] DEV Community. Available at: https://dev.to/deyan2306/the-definitive-guide-to-opengl-vbos-vaos-and-ebos-1j0
 
+marklapingcao (n.d.). OpenGL sphere. [online] Scribd. Available at: https://www.scribd.com/document/1020291110/OpenGL-Sphere
+
+learnopengl.com. (n.d.). LearnOpenGL - OpenGL. [online] Available at: https://learnopengl.com/Getting-started/OpenGL 
+
+OpenGL SDK: GLEW (n.d.). The OpenGL extension wrangler library. [online] Opengl.org. Available at: https://www.opengl.org/sdk/libs/GLEW/
+
+GLFW. (2026). Documentation. [online] Available at: https://www.glfw.org/documentation 
+
+devdocs.io. (n.d.). DevDocs — C++ documentation. [online] Available at: https://devdocs.io/cpp/ 

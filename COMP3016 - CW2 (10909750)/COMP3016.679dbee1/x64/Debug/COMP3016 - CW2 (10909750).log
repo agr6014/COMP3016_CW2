@@ -2,5 +2,5 @@
 C:\Users\agr60\Documents\Github\COMP3016_CW2\COMP3016 - CW2 (10909750)\Render.h(90,29): warning C4267: '=': conversion from 'size_t' to 'unsigned int', possible loss of data
   (compiling source file 'COMP3016%20-%20CW2%20(10909750).cpp')
   
-C:\Users\agr60\Documents\Github\COMP3016_CW2\COMP3016 - CW2 (10909750)\COMP3016 - CW2 (10909750).cpp(27,29): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\agr60\Documents\Github\COMP3016_CW2\COMP3016 - CW2 (10909750)\COMP3016 - CW2 (10909750).cpp(28,29): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
   COMP3016 - CW2 (10909750).vcxproj -> C:\Users\agr60\Documents\Github\COMP3016_CW2\COMP3016 - CW2 (10909750)\x64\Debug\COMP3016 - CW2 (10909750).exe
